@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_elevator_list" model="ir.ui.view">
+        <field name="name">elevator.elevator.list</field>
+        <field name="model">elevator.elevator</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'fault'" decoration-muted="state == 'offline'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="location"/>
+                <field name="current_floor"/>
+                <field name="last_ping"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'ok'"
+                       decoration-danger="state == 'fault'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_elevator_kanban" model="ir.ui.view">
+        <field name="name">elevator.elevator.kanban</field>
+        <field name="model">elevator.elevator</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="code" class="fw-bold"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'ok'"
+                                   decoration-danger="state == 'fault'"
+                                   decoration-muted="state == 'offline'"/>
+                        </div>
+                        <field name="name"/>
+                        <field name="location" class="text-muted"/>
+                        <div>Floor: <field name="current_floor"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_elevator_form" model="ir.ui.view">
+        <field name="name">elevator.elevator.form</field>
+        <field name="model">elevator.elevator</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="ok,fault,offline"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_requests" type="object"
+                                class="oe_stat_button" icon="fa-wrench">
+                            <field name="open_request_count" widget="statinfo" string="Open Requests"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Elevator name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="partner_id"/>
+                            <field name="location"/>
+                        </group>
+                        <group>
+                            <field name="floors"/>
+                            <field name="current_floor"/>
+                            <field name="last_ping"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fault Log" name="fault_log">
+                            <field name="fault_log_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="fault_code"/>
+                                    <field name="message"/>
+                                    <field name="ai_diagnosis"/>
+                                    <field name="request_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_elevator_search" model="ir.ui.view">
+        <field name="name">elevator.elevator.search</field>
+        <field name="model">elevator.elevator</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter name="filter_fault" string="In Fault" domain="[('state', '=', 'fault')]"/>
+                <filter name="filter_ok" string="Working" domain="[('state', '=', 'ok')]"/>
+                <filter name="filter_offline" string="Offline" domain="[('state', '=', 'offline')]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_elevator" model="ir.actions.act_window">
+        <field name="name">Elevators</field>
+        <field name="res_model">elevator.elevator</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

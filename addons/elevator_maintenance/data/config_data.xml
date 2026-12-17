@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Change this key in Settings > Technical > System Parameters -->
+        <record id="param_api_key" model="ir.config_parameter">
+            <field name="key">elevator.api_key</field>
+            <field name="value">demo-key-change-me</field>
+        </record>
+        <record id="param_ai_model" model="ir.config_parameter">
+            <field name="key">elevator.anthropic_model</field>
+            <field name="value">claude-haiku-5-5</field>
+        </record>
+
+        <!-- Sample elevators so the simulator works right after install -->
+        <record id="elevator_e001" model="elevator.elevator">
+            <field name="name">Mansour Tower - Elevator A</field>
+            <field name="code">E-001</field>
+            <field name="location">Baghdad - Mansour</field>
+            <field name="floors">12</field>
+        </record>
+        <record id="elevator_e002" model="elevator.elevator">
+            <field name="name">Mansour Tower - Elevator B</field>
+            <field name="code">E-002</field>
+            <field name="location">Baghdad - Mansour</field>
+            <field name="floors">12</field>
+        </record>
+        <record id="elevator_e003" model="elevator.elevator">
+            <field name="name">Karrada Hospital - Service Elevator</field>
+            <field name="code">E-003</field>
+            <field name="location">Baghdad - Karrada</field>
+            <field name="floors">6</field>
+        </record>
+    </data>
+</odoo>

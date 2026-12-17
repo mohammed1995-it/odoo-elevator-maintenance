@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_elevator_root" name="Elevators" sequence="20"/>
+    <menuitem id="menu_elevator_list" name="Elevators" parent="menu_elevator_root"
+              action="action_elevator" sequence="10"/>
+    <menuitem id="menu_elevator_faults" name="Fault Log" parent="menu_elevator_root"
+              action="action_fault_log" sequence="20"/>
+</odoo>

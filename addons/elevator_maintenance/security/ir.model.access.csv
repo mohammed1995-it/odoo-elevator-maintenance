@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_elevator_user,elevator.elevator.user,model_elevator_elevator,base.group_user,1,1,1,1
+access_elevator_fault_log_user,elevator.fault.log.user,model_elevator_fault_log,base.group_user,1,1,1,1

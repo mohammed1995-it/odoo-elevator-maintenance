@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View inheritance: add the elevator to Odoo's existing maintenance request form -->
+    <record id="maintenance_request_form_elevator" model="ir.ui.view">
+        <field name="name">maintenance.request.form.elevator</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='equipment_id']" position="before">
+                <field name="elevator_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

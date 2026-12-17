@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fault_log_list" model="ir.ui.view">
+        <field name="name">elevator.fault.log.list</field>
+        <field name="model">elevator.fault.log</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="date"/>
+                <field name="elevator_id"/>
+                <field name="fault_code"/>
+                <field name="message"/>
+                <field name="request_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fault_log_form" model="ir.ui.view">
+        <field name="name">elevator.fault.log.form</field>
+        <field name="model">elevator.fault.log</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="elevator_id"/>
+                            <field name="fault_code"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="request_id"/>
+                        </group>
+                    </group>
+                    <group string="Device Message">
+                        <field name="message" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="AI Diagnosis">
+                        <field name="ai_diagnosis" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fault_log_search" model="ir.ui.view">
+        <field name="name">elevator.fault.log.search</field>
+        <field name="model">elevator.fault.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="elevator_id"/>
+                <field name="fault_code"/>
+                <group>
+                    <filter name="group_elevator" string="Elevator" context="{'group_by': 'elevator_id'}"/>
+                    <filter name="group_code" string="Fault Code" context="{'group_by': 'fault_code'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_fault_log" model="ir.actions.act_window">
+        <field name="name">Fault Log</field>
+        <field name="res_model">elevator.fault.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
